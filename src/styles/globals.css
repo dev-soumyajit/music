@@ -1,0 +1,476 @@
+@import "tailwindcss";
+
+/* Lenis recommended base styles (inlined; the package does not export its CSS) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Design tokens — "The Art of Sound"
+   ────────────────────────────────────────────────────────────────────────── */
+@theme {
+  /* Palette */
+  --color-obsidian: #0b0b0b;
+  --color-bone: #ede9df;
+  --color-brass: #bfa477;
+  --color-oxblood: #791d28;
+  --color-graphite: #262626;
+
+  /* Type families (set by next/font in the root layout) */
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Garamond, Georgia, serif;
+  /* Condensed poster face for the largest titles */
+  --font-poster: var(--font-oswald), "Oswald", "Arial Narrow", Impact, sans-serif;
+  --font-display: var(--font-grotesk), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Fluid type scale */
+  --text-display: clamp(3.25rem, 13.2vw, 15rem);
+  --text-h1: clamp(3rem, 9vw, 9.75rem);
+  --text-h2: clamp(2.5rem, 6vw, 6.25rem);
+  --text-h3: clamp(1.65rem, 2.9vw, 2.85rem);
+  --text-lede: clamp(1.4rem, 2.1vw, 2.1rem);
+  --text-body: clamp(1rem, 0.35vw + 0.92rem, 1.125rem);
+  --text-label: 0.72rem;
+
+  /* Spacing system */
+  --spacing-gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --spacing-section: clamp(5.5rem, 13vw, 12rem);
+  --spacing-stack: clamp(2.5rem, 6vw, 6rem);
+
+  /* Motion */
+  --ease-cinema: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+ * Semantic colours — resolved per section via [data-theme].
+ * Declared "inline" so utilities reference the theme variables directly
+ * (var(--muted)) instead of a :root-level alias that would freeze them to
+ * the dark values.
+ */
+@theme inline {
+  --color-surface: var(--bg);
+  --color-ink: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+}
+
+:root {
+  --bg: var(--color-obsidian);
+  --fg: var(--color-bone);
+  --muted: rgb(237 233 223 / 0.64);
+  --line: rgb(237 233 223 / 0.16);
+  --accent: var(--color-brass);
+  --player-height: 4.25rem;
+}
+
+[data-theme="dark"] {
+  --bg: var(--color-obsidian);
+  --fg: var(--color-bone);
+  --muted: rgb(237 233 223 / 0.64);
+  --line: rgb(237 233 223 / 0.16);
+  --accent: var(--color-brass);
+}
+
+[data-theme="light"] {
+  --bg: var(--color-bone);
+  --fg: var(--color-obsidian);
+  --muted: rgb(11 11 11 / 0.68);
+  --line: rgb(11 11 11 / 0.18);
+  /* Brass fails contrast on ivory; oxblood is the light-surface accent. */
+  --accent: var(--color-oxblood);
+}
+
+[data-theme="oxblood"] {
+  --bg: var(--color-oxblood);
+  --fg: var(--color-bone);
+  --muted: rgb(237 233 223 / 0.78);
+  --line: rgb(237 233 223 / 0.26);
+  --accent: var(--color-bone);
+}
+
+[data-theme] {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Base
+   ────────────────────────────────────────────────────────────────────────── */
+html {
+  background: var(--color-obsidian);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--color-obsidian);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.7;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-brass);
+  color: var(--color-obsidian);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Typography primitives
+   ────────────────────────────────────────────────────────────────────────── */
+@utility t-display {
+  font-family: var(--font-poster);
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+@utility t-h1 {
+  font-family: var(--font-serif);
+  font-size: var(--text-h1);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+@utility t-h2 {
+  font-family: var(--font-serif);
+  font-size: var(--text-h2);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+@utility t-h3 {
+  font-family: var(--font-serif);
+  font-size: var(--text-h3);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+@utility t-lede {
+  font-family: var(--font-serif);
+  font-size: var(--text-lede);
+  font-weight: 500;
+  line-height: 1.36;
+  letter-spacing: -0.005em;
+}
+
+@utility t-label {
+  font-family: var(--font-display);
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@utility t-numeral {
+  font-family: var(--font-display);
+  font-feature-settings: "tnum";
+  letter-spacing: 0.04em;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Layout primitives
+   ────────────────────────────────────────────────────────────────────────── */
+@utility shell {
+  width: 100%;
+  max-width: 112rem;
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+@utility section-y {
+  padding-block: var(--spacing-section);
+}
+
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+}
+
+/* Hairline that draws itself in when its parent gains .is-inview */
+@utility rule {
+  height: 1px;
+  width: 100%;
+  background: var(--line);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Film grain — one fixed layer above everything, never interactive
+   ────────────────────────────────────────────────────────────────────────── */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.085;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.motion .grain {
+  animation: grain 1.2s steps(6) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-3%, 2%, 0); }
+  40% { transform: translate3d(2%, -4%, 0); }
+  60% { transform: translate3d(-4%, -1%, 0); }
+  80% { transform: translate3d(3%, 3%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Motion scaffolding
+   `.motion` is added to <html> by an inline script only when the visitor has
+   not asked for reduced motion. Without it, everything renders in its final
+   state and no element is ever hidden.
+   ────────────────────────────────────────────────────────────────────────── */
+.motion [data-reveal] {
+  visibility: hidden;
+}
+
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  /* Position is animated by GSAP only (yPercent); no CSS transform here. */
+  visibility: hidden;
+  background: var(--color-obsidian);
+  color: var(--color-bone);
+}
+
+/* First paint: cover the page until the intro reveal runs. */
+.motion .curtain[data-initial="true"] {
+  visibility: visible;
+}
+
+/* Logo rendered through a mask so it inherits currentColor on any surface. */
+.logo-mask {
+  display: block;
+  background-color: currentColor;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+
+/* Underline that wipes in from the left on hover/focus */
+.link-wipe {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  transition: background-size 0.5s var(--ease-out-soft);
+  padding-bottom: 0.15em;
+}
+
+.link-wipe:hover,
+.link-wipe:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Outlined display type for the scroll marquee */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--fg);
+}
+
+/* Career journey: pinned stage on desktop with motion, stacked list otherwise */
+.journey-stage {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .motion .journey-stage {
+    display: block;
+  }
+  .motion .journey-list {
+    display: none;
+  }
+}
+
+/* Discography rail: native snap-scroll by default, GSAP-driven when pinned */
+.rail {
+  /* Containing block for visually-hidden (absolute) labels inside panels,
+     so they are clipped with the rail instead of widening the page. */
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* Keep the gutter when a panel snaps to the start edge. */
+  scroll-padding-inline: var(--spacing-gutter);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail > * {
+  scroll-snap-align: start;
+  flex: none;
+}
+
+.rail[data-pinned="true"] {
+  overflow: visible;
+  scroll-snap-type: none;
+  will-change: transform;
+}
+
+/* Range inputs (player seek + volume) */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1.25rem;
+  background: transparent;
+  cursor: pointer;
+  --fill: 0%;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--color-brass) var(--fill),
+    rgb(237 233 223 / 0.22) var(--fill)
+  );
+}
+
+.range::-moz-range-track {
+  height: 2px;
+  background: rgb(237 233 223 / 0.22);
+}
+
+.range::-moz-range-progress {
+  height: 2px;
+  background: var(--color-brass);
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--color-bone);
+  transition: transform 0.2s;
+}
+
+.range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-bone);
+}
+
+.range:hover::-webkit-slider-thumb,
+.range:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.5);
+}
+
+/* Equaliser bars shown beside the playing track */
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.eq > i {
+  width: 2px;
+  height: 100%;
+  background: currentColor;
+  transform-origin: bottom;
+  transform: scaleY(0.35);
+}
+
+.motion .eq[data-playing="true"] > i {
+  animation: eq 0.9s ease-in-out infinite;
+}
+
+.motion .eq[data-playing="true"] > i:nth-child(2) { animation-delay: -0.3s; }
+.motion .eq[data-playing="true"] > i:nth-child(3) { animation-delay: -0.6s; }
+
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+/* Scroll cue in the hero */
+.motion .scroll-cue::after {
+  animation: cue 2.4s var(--ease-cinema) infinite;
+}
+
+.scroll-cue {
+  position: relative;
+  width: 1px;
+  height: 3.5rem;
+  background: rgb(237 233 223 / 0.25);
+  overflow: hidden;
+}
+
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-brass);
+  transform: translateY(-100%);
+}
+
+@keyframes cue {
+  0% { transform: translateY(-100%); }
+  50% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

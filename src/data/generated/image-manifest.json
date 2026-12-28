@@ -1,0 +1,205 @@
+{
+  "images": {
+    "live-tenor-spotlight": {
+      "src": "/assets/images/live-tenor-spotlight.webp",
+      "width": 2048,
+      "height": 2048,
+      "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQABAAA4BaJaACdADweSbCx8gAAP7NykUXMbuB2wYjheryVe+e62g83cLOMcVP5LTqY24iDH5TF3IaKOfW7XN8C3y140HC4060cmFhQfXG11QXnXzgAA==",
+      "original": "/assets/originals/photos/c8fd796d.jpeg"
+    },
+    "hero-wide": {
+      "src": "/assets/images/hero-wide.webp",
+      "width": 2048,
+      "height": 1152,
+      "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAQCdASoQAAkAA4BaJYgCdADrr8nAAP7Qp2fuEfX3HSB16Kt483rJ+h1L9Voi8xA1EJ7OFNMy9jc+2RiL+tulqaZ6O8sgAAA=",
+      "original": "/assets/originals/photos/c8fd796d.jpeg"
+    },
+    "live-tenor-profile": {
+      "src": "/assets/images/live-tenor-profile.webp",
+      "width": 1365,
+      "height": 2048,
+      "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoLABAAA4BaJYgC7AYpvbB77DLAAP7y5F+ji6dOoSuXn5AKIPI3xVAk8O/+ClP0rs902MlGMZnh2h7ypqlrOSRQz45FCzZg5+LwluAAAAA=",
+      "original": "/assets/originals/photos/fc6912d3.jpg"
+    },
+    "live-soprano-blue": {
+      "src": "/assets/images/live-soprano-blue.webp",
+      "width": 1284,
+      "height": 1605,
+      "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAgCdASoNABAAA4BaJbAAArI4JRaTj0fQAP6EHJw5EinaU3egdkbXCJq7DBIBnRnaHxJPtCZ9TAVtYpmjtBI7vsJJhyL0xPCS/TDc2hB2MwZAXe/7p9oSaMmtRufQ2cAoAAAA",
+      "original": "/assets/originals/photos/6b646f26.jpg"
+    },
+    "stage-bethesda-blues-jazz": {
+      "src": "/assets/images/stage-bethesda-blues-jazz.webp",
+      "width": 2400,
+      "height": 1599,
+      "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACQAQCdASoQAAsAA4BaJZQAAud7GoAA/vkT6alpf3W93X0e1oga+jyl8Y91+an6G/IxOXOXokAAAA==",
+      "original": "/assets/originals/photos/b4ea9316.jpg"
+    },
+    "live-blues-alley": {
+      "src": "/assets/images/live-blues-alley.webp",
+      "width": 1280,
+      "height": 853,
+      "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwAgCdASoQAAsAA4BaJbACdADNEoLRfHj0AAD8rIlkPoRndD2vVgPGGctW9ucFWCJ3qVM7exlFyRlQSf4HLZNmjFHdpDPjQtezquhZlMgusR7tFxv0j9GSIQErt3Yad+b9ll9mP8m9iIIoMAA=",
+      "original": "/assets/originals/photos/3f25246d.jpg"
+    },
+    "live-blues-alley-sepia": {
+      "src": "/assets/images/live-blues-alley-sepia.webp",
+      "width": 1475,
+      "height": 995,
+      "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoQAAsAA4BaJQBYdhEV2CjQAAD+3PXxrpP0UN+GSaf1P+qje3DMJaXvz7NtaaNFRGnHQKXEQSWZCvwqqfsX2luBubCI8s72MbgAAA==",
+      "original": "/assets/originals/photos/cc504ce3.jpg"
+    },
+    "live-capsule-stage": {
+      "src": "/assets/images/live-capsule-stage.webp",
+      "width": 1286,
+      "height": 858,
+      "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABQAgCdASoQAAsAA4BaJaACdAYulgeiOe2IYIAA/vhp6mjaQQ7vtfjq/XXTzL/y+YLNHwJ3gn2mxn+amOzj1XitJwt20k9ixfeqiL9HjCyv+iGYTRkpO+OWZKMkgrBnmjP83nT7RUAAAA==",
+      "original": "/assets/originals/photos/36547da5.jpg"
+    },
+    "live-trio-stage": {
+      "src": "/assets/images/live-trio-stage.webp",
+      "width": 1440,
+      "height": 812,
+      "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAkAA4BaJZQCdAYplbNhAQAA/vfXEb9x4d99qzpPgSA1rq/1vW7N6+PL9scYYKP8l7e7G3saUTwzbxX3WkbdJYzX/6lWH/XBuAAA",
+      "original": "/assets/originals/photos/93435d05.jpg"
+    },
+    "live-outdoor-festival": {
+      "src": "/assets/images/live-outdoor-festival.webp",
+      "width": 2048,
+      "height": 1536,
+      "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAQCdASoQAAwAA4BaJYgCdAEO0XAM7fgA/uWhjQGhzJ+lgSzD2tOyDmQ2dLviq31FxRief0XNfNZo+LWWBD2rC4SEWkwpv4A3K59N4Er/VLuJcUko3twOL0RWeEXmJjOI50AA",
+      "original": "/assets/originals/photos/501676d1.jpg"
+    },
+    "live-club-tenor": {
+      "src": "/assets/images/live-club-tenor.webp",
+      "width": 2048,
+      "height": 1365,
+      "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwAgCdASoQAAsAA4BaJQBOgMXhyXywZ3dqAAD+9tqrQBcM4IeNPwoXmN2mckvsxLCBBaFKRowHDFUf6GDVSf/4wmYxjB4GCutVW/HuDdTxYlVwthRJ9NaxRCIccdRQgAAAAA==",
+      "original": "/assets/originals/photos/51cff15a.jpg"
+    },
+    "live-2-silos": {
+      "src": "/assets/images/live-2-silos.webp",
+      "width": 1315,
+      "height": 877,
+      "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA4BaJbACdAED/yqfhP4EUADOL0lZ8Teb8OyMBPEX7ElTmO2gvO9uj3Nd93/LSUN3Cn0rJ5mtKUUv+6he4WPEYMf/8zkdjx/7tZyXs6H3Rv4AAA==",
+      "original": "/assets/originals/photos/d2e59949.jpg"
+    },
+    "portrait-sax-foreground": {
+      "src": "/assets/images/portrait-sax-foreground.webp",
+      "width": 2400,
+      "height": 3600,
+      "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABwAgCdASoLABAAA4BaJbACdAYvhzFrrbjVBHLsAP4C+FUkK2gs3dzl81grhJSffuT9AS8wjW6pERBfn81M71Y2oK/MfNExotCHmSDBQuj3FN1EM7Ub1E1+blXFMyo+U+R/sUCZUgAAAA==",
+      "original": "/assets/originals/photos/onesheet-portrait.jpg"
+    },
+    "portrait-soprano-closeup": {
+      "src": "/assets/images/portrait-soprano-closeup.webp",
+      "width": 960,
+      "height": 640,
+      "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQAAsAA4BaJYwCsAEVy9/1I+wAAP731uYW2VB5brToOmKHodM2Z1n8cw76Ip+s42YKgAxmCTDDcgfpMywiJ7wA3bYyUvCIAAA=",
+      "original": "/assets/originals/photos/5366a58d.jpg"
+    },
+    "portrait-steps-tenor": {
+      "src": "/assets/images/portrait-steps-tenor.webp",
+      "width": 1080,
+      "height": 719,
+      "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAsAA4BaJYwCdAELhqar7MtwAP6l9zwfML2l5yYNVdjXLQZ4KYeVS4sFW9q8Ev9MTB9if89rxLt6g2/QJ0pV+wX04B2PYFYSm7AZGAAAAA==",
+      "original": "/assets/originals/photos/4e611ed8.jpg"
+    },
+    "portrait-rock-tenor": {
+      "src": "/assets/images/portrait-rock-tenor.webp",
+      "width": 800,
+      "height": 640,
+      "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAgCdASoQAA0AA4BaJZgCdADREQLQ3XIAAPjZjxVQAQ5g1L6jzKSv8wgJtdwewnd+ByN69TodD2a8DEb5cFendI0ifQf0rbTAEB7trNKEIC7QvYA/VmCTGimdH6vIWqLvoAAA",
+      "original": "/assets/originals/photos/db980e90.jpg"
+    },
+    "white-house-holidays-2015": {
+      "src": "/assets/images/white-house-holidays-2015.webp",
+      "width": 540,
+      "height": 678,
+      "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoNABAAA4BaJaACdAEX9DbgqIR4AP7oUWzDpWvsFdGEXfzOaq0WnibdfAaR+oWXAu8zNoSBFQgYN8If/uPVeTe8LnO+YwAmiSee+1T4BEq9/YLzj/gwq9M/AAA=",
+      "original": "/assets/originals/photos/3a944e5a.jpg"
+    },
+    "band-old-ox-brewery": {
+      "src": "/assets/images/band-old-ox-brewery.webp",
+      "width": 2400,
+      "height": 1600,
+      "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoQAAsAA4BaJZQAApMuaJMhAAD++Rhb6jLa+R/5FfwvVSf3+NoKNwUd7OuM4Pgfgcmy8UyCaun/iWEAAAA=",
+      "original": "/assets/originals/photos/0d528463.jpg"
+    },
+    "group-keystone-korner": {
+      "src": "/assets/images/group-keystone-korner.webp",
+      "width": 1800,
+      "height": 1644,
+      "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoQAA8AA4BaJQBOgCBsr7i9ckAA/uN/4dQOjK9TiSi9oWZMcOi4mPhoX/SAHyQQjyK51a67KgZiL32jX6J2/c78FDKG+YbW1vzWVfmpCzC5P/jDEtgAAA==",
+      "original": "/assets/originals/photos/6c003396.jpg"
+    },
+    "backstage-meeting": {
+      "src": "/assets/images/backstage-meeting.webp",
+      "width": 2400,
+      "height": 3200,
+      "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAQCdASoMABAAA4BaJQBOgCFmNPjqAP7w6r74cZKkoKnBiry5iy3gnkyvsbvwRNvwQsbWbNtEBzmSQZBoCAWrts7ArhdkUWrbaYPWu4roVQAA",
+      "original": "/assets/originals/photos/1e147f58.jpg"
+    },
+    "pavilion-portrait": {
+      "src": "/assets/images/pavilion-portrait.webp",
+      "width": 1536,
+      "height": 2048,
+      "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwAgCdASoMABAAA4BaJbACdAEK6ASuHrUEAAD2OBX8eqpw0V3ioHIEK9JxlsvTByMcLUyNBf9cUEh7zFDhPZyrZenv90K3LbeOd6FsBn5xIdUSUFOUjTIDoX83n47jtKSs8A3kycAAAA==",
+      "original": "/assets/originals/photos/39e7e5bc.jpg"
+    },
+    "orchestra-soloist": {
+      "src": "/assets/images/orchestra-soloist.webp",
+      "width": 1536,
+      "height": 2048,
+      "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAQCdASoMABAAA4BaJbACdAYuRJn9OYQA3hsLsihEiaHfPXzdTViSSwkMQy27427Rub+gsJ8zc3gMGL62RFXbK1JH2IlV1AX4/nQUqy4o06Q98gbwvcm6uEIY075ci2a96VaT8AA=",
+      "original": "/assets/originals/photos/6722e4a6.jpg"
+    },
+    "early-days": {
+      "src": "/assets/images/early-days.webp",
+      "width": 1170,
+      "height": 792,
+      "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQAAsAA4BaJbACdAEUKzvJkAD+rDK75m/asmHfpZTtkKzPmePDMgIW4JMEmvgrm6bC4aHvrnayMBT/d3tQ31V8vvC4X8Xou4aufDGK8PXhAAAA",
+      "original": "/assets/originals/photos/480f6531.jpg"
+    },
+    "av-general-session": {
+      "src": "/assets/images/av-general-session.webp",
+      "width": 1270,
+      "height": 852,
+      "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAgCdASoQAAsAA4BaJQBOiP/wQOQ6r4Wg/AAA/vLnSSLzs8/9PR8b3JnofJGl1amJUbEvvwpjO/tapuKayfDEF4XYKmGHgjicU8cAAAA=",
+      "original": "/assets/originals/photos/017c31cb.jpeg"
+    },
+    "av-monitor-world": {
+      "src": "/assets/images/av-monitor-world.webp",
+      "width": 1280,
+      "height": 984,
+      "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAwAA4BaJbACdADw00fdAlAA/vTFZfH8+4+2MtgfQHM9nZYIcgvKh5mEA9GOnvHdnYIZtqx61purBUomXm7xLZqzGaDheDwAAA==",
+      "original": "/assets/originals/photos/497922a2.jpeg"
+    },
+    "av-ballroom-stage": {
+      "src": "/assets/images/av-ballroom-stage.webp",
+      "width": 2400,
+      "height": 1800,
+      "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAwAA4BaJaACdAENsVpc0deAAPp0bSi4hfjN4awq4+F7ueHiKiUHTWZXP6tJtkgVG+1OJQ26H+YuGnYySD65LvvdfUoXiwS3+AG9g5KPL+8yFaKzUMzAAAA=",
+      "original": "/assets/originals/photos/6c8c05f9.jpg"
+    },
+    "cover-beautiful-daze": {
+      "src": "/assets/albums/cover-beautiful-daze.webp",
+      "width": 1400,
+      "height": 1400,
+      "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAQCdASoQABAAA4BaJZgCdAC9K3ixaoAA/sAqajal0hJ62/5xQTGphv8SBM0lixCKXCnjNeTfFzXYXFIidNXNTCONIYY0o3wnU7GPqNE6LQ78v2rx86u/gh17AFjKmZ8b9jG1TnDKtBvcPNepgAAA",
+      "original": "/assets/originals/albums/beautiful-daze-cover.jpg"
+    }
+  },
+  "branding": {
+    "full": {
+      "src": "/assets/branding/logo-full.png",
+      "width": 1509,
+      "height": 903
+    },
+    "mark": {
+      "src": "/assets/branding/logo-mark.png",
+      "width": 664,
+      "height": 591
+    }
+  }
+}
