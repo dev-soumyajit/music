@@ -38,3 +38,15 @@ Phone / tablet / reduced-motion re-check after the last fixes; five interior pag
 
 **Verification**
 Build, tsc and eslint pass. Home viewed at 1440 and 390 (no horizontal overflow; mobile header and player visible again, confirming the rail overflow fix at 390). `/about` loaded without console errors; other pages not re-viewed with the new fonts.
+
+## 2026-12-29 — Pill navbar on scroll (client request)
+
+**Completed**
+- Header is a bare transparent bar at the top of the page (blend-difference marks) and condenses into a floating glass pill (rounded, blurred obsidian surface, hairline border) once the page is scrolled past 80px. It stays visible instead of hiding on scroll down.
+- The morph is CSS transitions driven by a `scrolled` state from one ScrollTrigger; no slide animation, so it is the same under reduced motion (transitions disabled).
+
+**Files**
+`src/components/layout/Header.tsx`
+
+**Verification**
+Build, tsc, eslint pass. Viewed on `/` at 1440 (ivory and dark sections), 820 and 390: pill legible on both surfaces, no horizontal overflow. Menu open/close from the pill state not re-tested.

@@ -29,6 +29,7 @@ export function Header({ logo, roles, phone, location, streaming }: HeaderProps)
   const pathname = usePathname();
   const { lock, unlock } = useScrollControl();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const bar = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const openButton = useRef<HTMLButtonElement>(null);
@@ -36,24 +37,17 @@ export function Header({ logo, roles, phone, location, streaming }: HeaderProps)
   const timeline = useRef<gsap.core.Timeline | null>(null);
   const ratio = logo.width / logo.height;
 
-  // Hide on scroll down, show on scroll up. Reduced-motion visitors get the
-  // same behaviour without the slide (the bar simply appears / disappears).
+  // Past the top of the page the bar condenses into a floating glass pill.
+  // ScrollTrigger only reports the scroll position; the morph itself is CSS
+  // transitions (which the global reduced-motion rule turns off).
   useGSAP(() => {
-    const el = bar.current;
-    if (!el) return;
-    const mm = gsap.matchMedia();
-    mm.add({ motion: MQ.motion, reduced: "(prefers-reduced-motion: reduce)" }, (context) => {
-      const reduced = !!context.conditions?.reduced;
-      const slide = gsap.quickTo(el, "yPercent", { duration: 0.6, ease: "power3.out" });
-      const move = (value: number) => (reduced ? gsap.set(el, { yPercent: value }) : slide(value));
-      ScrollTrigger.create({
-        start: 0,
-        end: "max",
-        onUpdate: (self) => {
-          if (self.scroll() < 120) move(0);
-          else move(self.direction === 1 ? -120 : 0);
-        },
-      });
+    ScrollTrigger.create({
+      start: 0,
+      end: "max",
+      onUpdate: (self) => {
+        const next = self.scroll() > 80;
+        setScrolled((prev) => (prev === next ? prev : next));
+      },
     });
   });
 
@@ -137,20 +131,37 @@ export function Header({ logo, roles, phone, location, streaming }: HeaderProps)
     <>
       <header
         ref={bar}
-        className="pointer-events-none fixed inset-x-0 top-0 z-[70] text-white mix-blend-difference"
+        className={cn(
+          "pointer-events-none fixed inset-x-0 top-0 z-[70] text-white",
+          // At the top the bare marks blend against whatever is behind them;
+          // the pill brings its own surface, so blending is switched off.
+          !scrolled && "mix-blend-difference",
+        )}
       >
-        <div className="shell flex items-center justify-between py-5 md:py-7">
+        <div
+          className={cn(
+            "mx-auto flex items-center justify-between border transition-[max-width,width,margin,padding,background-color,border-color,border-radius] duration-700 ease-[var(--ease-out-soft)]",
+            scrolled
+              ? "pointer-events-auto mt-3 w-[calc(100%-1.5rem)] max-w-[64rem] rounded-full border-bone/15 bg-obsidian/70 py-2 pl-4 pr-5 backdrop-blur-md md:mt-4 md:py-2.5 md:pl-6 md:pr-7"
+              : "mt-0 w-full max-w-[112rem] rounded-[2.5rem] border-transparent bg-transparent px-[var(--spacing-gutter)] py-5 md:py-7",
+          )}
+        >
           <TransitionLink
             href="/"
             aria-label="Rob Maletick — home"
             className="pointer-events-auto flex items-center gap-4"
           >
-            <Logo src={logo.src} ratio={ratio} label="" className="h-10 md:h-12" />
+            <Logo
+              src={logo.src}
+              ratio={ratio}
+              label=""
+              className={cn("transition-[height] duration-700", scrolled ? "h-8 md:h-9" : "h-10 md:h-12")}
+            />
             <span className="t-label hidden sm:block">Rob Maletick</span>
           </TransitionLink>
 
           <nav aria-label="Primary" className="pointer-events-auto hidden lg:block">
-            <ul className="flex items-center gap-9">
+            <ul className={cn("flex items-center transition-[gap] duration-700", scrolled ? "gap-7" : "gap-9")}>
               {primaryNav.map((item) => (
                 <li key={item.href}>
                   <TransitionLink
